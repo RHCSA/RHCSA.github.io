@@ -71,9 +71,9 @@ _lvm_load_disks
 
 # Task 1
 TASK_1_QUESTION="Create a ${PART1_SIZE_MB}M partition on ${DISK1} and a ${PART2_SIZE_MB}M partition on ${DISK2}"
-TASK_1_ANSWER="Use fdisk or parted to create one partition of each requested size"
-TASK_1_COMMAND_1="parted -s ${DISK1} mklabel msdos mkpart primary 1MiB $((PART1_SIZE_MB + 1))MiB"
-TASK_1_COMMAND_2="parted -s ${DISK2} mklabel msdos mkpart primary 1MiB $((PART2_SIZE_MB + 1))MiB"
+TASK_1_ANSWER="parted mklabel gpt makes a GPT partition table, and mkpart makes the partition. With fdisk instead, on each disk: g (new GPT table), n, Enter, Enter, +${PART1_SIZE_MB}M (or +${PART2_SIZE_MB}M on ${DISK2}), w"
+TASK_1_COMMAND_1="parted -s ${DISK1} mklabel gpt mkpart part1 1MiB $((PART1_SIZE_MB + 1))MiB"
+TASK_1_COMMAND_2="parted -s ${DISK2} mklabel gpt mkpart part1 1MiB $((PART2_SIZE_MB + 1))MiB"
 
 # Task 2
 TASK_2_QUESTION="Create LVM physical volumes on ${DISK1}1 and ${DISK2}1"
@@ -99,7 +99,7 @@ TASK_5_COMMAND_1="mkfs.xfs /dev/${VG_NAME}/${LV_NAME}"
 TASK_6_QUESTION="Create ${MOUNT_POINT} and mount /dev/${VG_NAME}/${LV_NAME} there permanently using its UUID (must persist after reboot)"
 TASK_6_ANSWER="Look up the UUID with blkid, then add a UUID= entry to /etc/fstab"
 TASK_6_COMMAND_1="mkdir ${MOUNT_POINT}"
-TASK_6_COMMAND_2="echo \"UUID=\$(blkid -o value -s UUID /dev/${VG_NAME}/${LV_NAME}) ${MOUNT_POINT} xfs defaults 0 0\" >> /etc/fstab"
+TASK_6_COMMAND_2="echo UUID=\$(blkid -o value -s UUID /dev/${VG_NAME}/${LV_NAME}) ${MOUNT_POINT} xfs defaults 0 0 >> /etc/fstab"
 TASK_6_COMMAND_3="systemctl daemon-reload"
 TASK_6_COMMAND_4="mount -a"
 

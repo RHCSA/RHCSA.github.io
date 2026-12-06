@@ -795,10 +795,10 @@
             to { transform: scale(6); opacity: 0; }
         }
 
-        /* Task Answer (inline under the task's buttons) */
+        /* Task Answer (between the task text and the task's buttons) */
         .task-answer {
             display: none;
-            margin-top: 14px;
+            margin-top: 18px;
             padding: 12px;
             background-color: #1c2128;
             border: 1px solid #333;
@@ -2641,6 +2641,7 @@
                 <section class="task-slide" id="task-${idx}">
                     <div class="task-info-icon" aria-hidden="true">i</div>
                     <div class="task-text">${renderTaskText(task, taskAnswers.map(a => unescapeCommand(a.command)))}</div>
+                    <div class="task-answer" id="task-answer-${idx}">${answerHtml}</div>
                     <div class="task-actions">
                         <button class="task-btn task-btn-answer" id="answerBtn-${idx}" aria-expanded="false" onclick="toggleAnswer(${idx})">
                             ${icons.answer}<span>Answer</span>
@@ -2648,7 +2649,6 @@
                         <button class="task-btn task-btn-verify" id="verifyBtn-${idx}" onclick="verifyTask(${idx})"></button>
                     </div>
                     <div class="verify-msg" id="verifyMsg-${idx}" role="status" aria-live="polite"></div>
-                    <div class="task-answer" id="task-answer-${idx}">${answerHtml}</div>
                 </section>
             `;
         }
@@ -2913,10 +2913,14 @@
             btn.classList.toggle('active', show);
             btn.setAttribute('aria-expanded', String(show));
 
-            // Scroll only the slide itself - scrollIntoView could also shift the clipped track
+            // Scroll only the slide itself - scrollIntoView could also shift the clipped track.
+            // Show all of the answer if it fits, else its top.
             if (show) {
                 const slide = document.getElementById(`task-${idx}`);
-                slide.scrollTo({ top: slide.scrollHeight, behavior: 'smooth' });
+                const view = slide.getBoundingClientRect();
+                const box = panel.getBoundingClientRect();
+                const down = Math.min(box.bottom - view.bottom, box.top - view.top);
+                if (down > 0) slide.scrollBy({ top: down, behavior: 'smooth' });
             }
         }
 

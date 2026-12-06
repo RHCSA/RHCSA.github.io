@@ -17,16 +17,17 @@ LAB_TASK_COUNT=1
 # =============================================================================
 
 # Task 1
-TASK_1_QUESTION="Run 'whoami' command as 'operator' user and save output to ~/i_am"
+TASK_1_QUESTION="Run 'whoami' command as 'opsuser' user and save output to ~/i_am"
 TASK_1_ANSWER="-c option allows running single command as specified user"
-TASK_1_COMMAND_1="su - operator -c 'whoami' > ~/i_am"
+TASK_1_COMMAND_1="su - opsuser -c 'whoami' > ~/i_am"
 
 # Prepare the lab environment
+# Not the user operator: on RHEL that is a system account (UID 11) with the home directory /root
 prepare_lab() {
-    echo -e "  ${DIM}• Creating test user operator...${RESET}"
-    userdel -r operator 2>/dev/null
-    useradd -m operator 2>/dev/null
-    echo "operator:password123" | chpasswd 2>/dev/null
+    echo -e "  ${DIM}• Creating test user opsuser...${RESET}"
+    userdel -r opsuser 2>/dev/null
+    useradd -m opsuser 2>/dev/null
+    echo "opsuser:password123" | chpasswd 2>/dev/null
     sleep 0.3
     
     echo -e "  ${DIM}• Removing existing output file...${RESET}"
@@ -36,10 +37,10 @@ prepare_lab() {
 
 # Check task completion - sets TASK_STATUS array
 check_tasks() {
-    # Task 0: Check if ~/i_am exists with 'operator'
+    # Task 0: Check if ~/i_am exists with 'opsuser'
     if [[ -f ~/i_am ]]; then
         local file_content=$(cat ~/i_am 2>/dev/null | tr -d '[:space:]')
-        if [[ "$file_content" == "operator" ]]; then
+        if [[ "$file_content" == "opsuser" ]]; then
             TASK_STATUS[0]="true"
         else
             TASK_STATUS[0]="false"
@@ -52,7 +53,7 @@ check_tasks() {
 # Cleanup the lab environment before exit
 cleanup_lab() {
     echo -e "  ${DIM}• Cleaning up lab environment...${RESET}"
-    userdel -r operator 2>/dev/null
+    userdel -r opsuser 2>/dev/null
     rm -f ~/i_am 2>/dev/null
     echo -e "  ${GREEN}✓ Lab environment cleaned up${RESET}"
     sleep 1

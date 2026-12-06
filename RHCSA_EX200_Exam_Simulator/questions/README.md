@@ -6,18 +6,18 @@ This file tells how to write a lab or a question for the simulator. For the step
 
 Each folder is one RHCSA EX200 objective. The simulator shows all `.sh` files of a folder, sorted by file name.
 
-| Folder | Objective | Content (2026-11-15) |
+| Folder | Objective | Content (2026-11-25) |
 |---|---|---|
 | 1 | Understand and use essential tools | 81 labs, 1 question |
-| 2 | Manage software | 12 labs |
+| 2 | Manage software | 13 labs |
 | 3 | Create simple shell scripts | 23 labs |
 | 4 | Operate running systems | 11 labs, 4 questions |
-| 5 | Configure local storage | 10 labs |
-| 6 | Create and configure file systems | Help wanted |
-| 7 | Deploy, configure, and maintain systems | 3 labs |
+| 5 | Configure local storage | 11 labs |
+| 6 | Create and configure file systems | 8 labs |
+| 7 | Deploy, configure, and maintain systems | 8 labs, 1 question |
 | 8 | Manage basic networking | 1 lab, 2 demo labs |
 | 9 | Manage users and groups | Help wanted |
-| 10 | Manage security | Help wanted |
+| 10 | Manage security | 1 lab (ACLs, extra practice) |
 
 Each folder also has a `more_questions_will_be_added_here_<N>.sh` placeholder.
 
@@ -117,6 +117,7 @@ Old files use `TASK_N_HINT` instead of `TASK_N_ANSWER`. The old name still works
 | `check_prerequisites()` | Sets `PREREQ_OK=false` and `PREREQ_MESSAGE` when the machine cannot run the lab. The lab does not start. | [5/lab_lvm_pv_vg_lv.sh](5/lab_lvm_pv_vg_lv.sh) |
 | `prepare_lab_2()`, `prepare_lab_3()` ... | Adds more terminal tabs. `PREPARE_LAB_N_NAME` sets the tab name. `PREPARE_LAB_N_COMMAND` runs a command in the tab. | [8/lab_multi_terminal_demo.sh](8/lab_multi_terminal_demo.sh) |
 | Container lab | Starts a Rocky Linux 10 container and connects the terminal to it. | [2/lab_container_install_httpd.sh](2/lab_container_install_httpd.sh) |
+| NFS client lab | Starts the NFS server `nfsserver.lab.example.com` in a container. The student is the NFS client on this machine. All `lab_nfs_client_*.sh` files have the same NFS CLIENT LAB FRAMEWORK section: if you change it, change all these files. | [6/lab_nfs_client_mount.sh](6/lab_nfs_client_mount.sh) |
 | Values from `prepare_lab` | Shows a value that `prepare_lab` selects (a disk name, a PID) in the task text. Save the value in a state file and read it at the top of the lab file. | [5/lab_lvm_pv_vg_lv.sh](5/lab_lvm_pv_vg_lv.sh) |
 
 ## Question template

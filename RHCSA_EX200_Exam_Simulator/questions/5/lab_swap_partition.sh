@@ -18,6 +18,7 @@ LAB_TASK_COUNT=4
 # Not in /tmp: the state must stay if the student reboots during the lab
 STATE_DIR="/var/tmp/.rhcsa_lab_swap_partition"
 MIN_DISK_SIZE_GB=2
+DOS_SWAP_TYPE="0x82"
 GPT_SWAP_TYPE="0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"
 
 # =============================================================================
@@ -54,9 +55,9 @@ _swap_load_disk
 # =============================================================================
 
 # Task 1
-TASK_1_QUESTION="Create a GPT partition table on ${DISK1}, and on it one partition of 1 GiB with the partition type Linux swap"
-TASK_1_ANSWER="In parted, the file system type linux-swap sets the partition type to Linux swap. With fdisk ${DISK1} instead: g (new GPT table), n (new partition, Last sector +1G), t (type 19, Linux swap), w (write)"
-TASK_1_COMMAND_1="parted -s ${DISK1} mklabel gpt mkpart swap1 linux-swap 1MiB 1025MiB"
+TASK_1_QUESTION="Use fdisk to create a partition of 1 GiB on ${DISK1}, with the partition type Linux swap"
+TASK_1_ANSWER="Run fdisk, then give these answers. Command: n (new partition). Partition type: p (primary). Partition number: 1. First sector: Enter. Last sector: +1G. Command: t (change the partition type). Hex code or alias: 82 (Linux swap; L lists all codes). Command: w (write and quit). On an empty disk, fdisk makes an MBR (dos) partition table. For GPT, give the command g first: then fdisk does not ask for the partition type p, and the code for Linux swap is 19"
+TASK_1_COMMAND_1="fdisk ${DISK1}"
 TASK_1_COMMAND_2="lsblk ${DISK1}"
 
 # Task 2
@@ -216,9 +217,9 @@ check_tasks() {
     size=$(blockdev --getsize64 "$PART1" 2>/dev/null)
     ptype=$(blkid -p -o value -s PART_ENTRY_TYPE "$PART1" 2>/dev/null)
 
-    # Task 0: GPT on the disk, and a first partition of about 1 GiB (0.95 to 1.05 GiB) with the Linux swap type
-    if [[ "$pttype" == "gpt" && -n "$size" && "${ptype,,}" == "$GPT_SWAP_TYPE" ]] \
-        && (( size >= 1020054732 && size <= 1127428915 )); then
+    # Task 0: a first partition of about 1 GiB (0.95 to 1.05 GiB) with the Linux swap type (MBR or GPT)
+    if [[ ( "$pttype" == "dos" && "${ptype,,}" == "$DOS_SWAP_TYPE" ) || ( "$pttype" == "gpt" && "${ptype,,}" == "$GPT_SWAP_TYPE" ) ]] \
+        && [[ -n "$size" ]] && (( size >= 1020054732 && size <= 1127428915 )); then
         TASK_STATUS[0]="true"
     else
         TASK_STATUS[0]="false"
