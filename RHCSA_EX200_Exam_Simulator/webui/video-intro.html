@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHCSA EX200 Free Exam Simulator - video title card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Mono:wght@700&display=swap">
+<style>
+  /* Title card for the start of the YouTube video: 1920x1080, scaled to the window.
+     Add ?still to the address for a page without animation. Keys: F = fullscreen, R = replay. */
+  :root {
+    --red: #ee0000;
+    --font: 'Red Hat Display', 'Segoe UI Black', 'Segoe UI', Arial, sans-serif;
+    --mono: 'Red Hat Mono', Consolas, 'Courier New', monospace;
+  }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  body { display: flex; align-items: center; justify-content: center; font-family: var(--font); text-rendering: geometricPrecision; }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px; flex-shrink: 0; overflow: hidden;
+    transform-origin: center center; color: #fff;
+    background: radial-gradient(circle at 74% 42%, #3d0000 0%, #1a0000 36%, #050000 74%), #000;
+  }
+  #stage::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 2px, transparent 4px);
+  }
+
+  .glow {
+    position: absolute; left: 1000px; top: -40px; width: 1100px; height: 1100px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(238,0,0,0.55), rgba(238,0,0,0.18) 55%, transparent 100%);
+  }
+  .rain {
+    position: absolute; left: 0; top: 0; width: 1100px; height: 1080px; overflow: hidden; opacity: 0.075; color: #ff6a5c;
+    font: 700 28px/48px var(--mono); white-space: nowrap;
+    -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 100%); mask-image: linear-gradient(90deg, #000 20%, transparent 100%);
+  }
+
+  .top { position: absolute; left: 120px; top: 38px; display: flex; align-items: center; gap: 36px; }
+  .hat { position: relative; width: 184px; height: 184px; flex: none; }
+  .hat img { position: relative; width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 0 40px rgba(238,0,0,0.55); }
+  .hat::before {
+    content: ""; position: absolute; left: -12px; top: -12px; right: -12px; bottom: -12px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--red), #ff9d94, var(--red) 35%, rgba(238,0,0,0.1) 62%, var(--red));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  }
+  .kicker { font-weight: 800; font-size: 64px; line-height: 1.05; letter-spacing: 0.3px; }
+
+  .title { position: absolute; left: 112px; top: 236px; margin: 0; font-weight: 900; line-height: 0.86; letter-spacing: -6px; text-transform: uppercase; }
+  .title span { display: block; font-size: 250px; }
+  .t1 { color: #fff; text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 60px rgba(238,0,0,0.25); }
+  .t2 { color: var(--red); text-shadow: 0 0 50px rgba(238,0,0,0.5); }
+
+  .band { position: absolute; left: 0; top: 690px; width: 1760px; height: 150px; clip-path: inset(-120px -80px -120px 0); }
+  .band-bg {
+    position: absolute; left: -80px; top: 0; right: 0; bottom: 0; overflow: hidden;
+    background: linear-gradient(90deg, #8a0000, #b80000 45%, #cf0000);
+    box-shadow: 0 20px 60px rgba(238,0,0,0.45);
+    transform: skewX(-14deg); transform-origin: 0 100%;
+  }
+  .band-bg::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -320px; width: 240px;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+  }
+  .band span {
+    position: absolute; left: 120px; top: 0; height: 100%; display: flex; align-items: center;
+    font-weight: 900; font-size: 112px; letter-spacing: 4px; white-space: nowrap; text-shadow: 0 5px 0 rgba(0,0,0,0.4), 0 0 26px rgba(0,0,0,0.35);
+  }
+
+  .chips { position: absolute; left: 120px; top: 880px; display: flex; gap: 28px; }
+  .chip {
+    font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap;
+    padding: 20px 38px 22px; border-radius: 20px; border: 4px solid rgba(255,255,255,0.92); background: rgba(255,255,255,0.07);
+  }
+  .chip.labs { border-color: var(--red); background: rgba(238,0,0,0.16); }
+  .chip .prompt { font-family: var(--mono); color: #ff4d42; margin-right: 14px; }
+
+  .cert {
+    position: absolute; left: 1150px; top: 92px; width: 690px; height: 534px; border-radius: 14px; overflow: hidden;
+    transform: perspective(1800px) translateX(0) rotateY(-12deg) rotateX(4deg) rotateZ(2deg) scale(1);
+    box-shadow: 0 50px 100px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,255,255,0.14), 0 0 120px rgba(238,0,0,0.35);
+  }
+  .cert img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .cert::after {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; transform: translateX(-130%);
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.4) 50%, transparent 62%);
+  }
+
+  .badge {
+    position: absolute; left: 1025px; top: 414px; width: 350px; height: 250px;
+    transform: translateY(0) rotate(-5deg) scale(1); filter: drop-shadow(0 28px 36px rgba(0,0,0,0.75));
+  }
+  .badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  .url { position: absolute; right: 110px; top: 892px; display: flex; align-items: center; font: 700 50px/1 var(--mono); letter-spacing: 1px; }
+  .url .text { display: inline-block; clip-path: inset(0 0 0 0); }
+  .url .caret { width: 26px; height: 52px; margin-left: 10px; background: var(--red); }
+
+  /* animation: everything below only runs while #stage has the class "play" */
+  @keyframes rise { from { opacity: 0; transform: translateY(80px); filter: blur(12px); } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-140px); } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(0.55) translateY(40px); } 65% { opacity: 1; transform: scale(1.07) translateY(0); } }
+  @keyframes wipe { from { clip-path: inset(-120px 100% -120px 0); } }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes certIn { from { opacity: 0; transform: perspective(1800px) translateX(320px) rotateY(-55deg) rotateX(4deg) rotateZ(10deg) scale(0.8); } }
+  @keyframes dropIn { 0% { opacity: 0; transform: translateY(-420px) rotate(-35deg) scale(1.35); } 100% { opacity: 1; transform: translateY(0) rotate(-5deg) scale(1); } }
+  @keyframes certFloat {
+    0%, 100% { transform: perspective(1800px) translateX(0) rotateY(-12deg) rotateX(4deg) rotateZ(2deg) scale(1); }
+    50% { transform: perspective(1800px) translateX(0) rotateY(-9deg) rotateX(2deg) rotateZ(1deg) scale(1) translateY(-16px); }
+  }
+  @keyframes badgeFloat { 0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); } 50% { transform: translateY(-12px) rotate(-2deg) scale(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes sheen { 0% { left: -320px; } 40%, 100% { left: 1900px; } }
+  @keyframes certSheen { 0% { transform: translateX(-130%); } 35%, 100% { transform: translateX(130%); } }
+  @keyframes glowPulse { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+  @keyframes chipGlow { 0%, 100% { box-shadow: 0 0 0 rgba(238,0,0,0); } 50% { box-shadow: 0 0 44px rgba(238,0,0,0.7); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes rain { to { transform: translateY(calc(var(--h) * -1)); } }
+
+  .play .glow { animation: glowPulse 7s ease-in-out infinite; }
+  .play .rain-inner { animation: rain 70s linear infinite; }
+  .play .hat { animation: pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0s backwards; }
+  .play .hat::before { animation: spin 7s linear infinite; }
+  .play .kicker { animation: slideIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+  .play .t1 { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
+  .play .t2 { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
+  .play .band { animation: wipe 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.9s backwards; }
+  .play .band span { animation: rise 0.6s ease-out 1.3s backwards; }
+  .play .band-bg::after { animation: sheen 5.5s ease-in-out 2.6s infinite; }
+  .play .chip:nth-child(1) { animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1.5s backwards, chipGlow 6s ease-in-out 3.5s infinite; }
+  .play .chip:nth-child(2) { animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1.7s backwards, chipGlow 6s ease-in-out 6.5s infinite; }
+  .play .cert { animation: certIn 1.2s cubic-bezier(0.16, 0.8, 0.2, 1) 0.7s backwards, certFloat 8s ease-in-out 2s infinite; }
+  .play .cert::after { animation: certSheen 7s ease-in-out 3s infinite; }
+  .play .badge { animation: dropIn 1s cubic-bezier(0.3, 1.5, 0.5, 1) 1.5s backwards, badgeFloat 6s ease-in-out 2.5s infinite; }
+  .play .url .text { animation: type 1.1s steps(15, end) 2.1s backwards; }
+  .play .url .caret { animation: blink 1s steps(1) infinite; }
+</style>
+</head>
+<body>
+<div id="stage" data-ready="false">
+  <div class="glow"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+
+  <div class="top">
+    <div class="hat"><img src="../../photos/redhat.png" alt="Red Hat logo"></div>
+    <div class="kicker">Red Hat Certified<br>System Administrator</div>
+  </div>
+
+  <h1 class="title"><span class="t1">RHCSA</span><span class="t2">EX200</span></h1>
+
+  <div class="band"><div class="band-bg"></div><span>FREE EXAM SIMULATOR</span></div>
+
+  <div class="chips">
+    <div class="chip">Mock Exam</div>
+    <div class="chip labs"><span class="prompt">&gt;_</span>Hands-on Labs</div>
+  </div>
+
+  <div class="cert"><img src="../../photos/Red_Hat_Certified_System_Administrator_RHCSA.jpg" alt="Red Hat Certified System Administrator certificate"></div>
+  <div class="badge"><img src="../../photos/badge.png" alt="Red Hat Certified System Administrator badge"></div>
+
+  <div class="url"><span class="text">rhcsa.github.io</span><span class="caret"></span></div>
+</div>
+
+<script>
+const stage = document.getElementById('stage');
+
+function fitStage() {
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  stage.style.transform = `scale(${scale})`;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+// Faint shell commands that drift upward behind the title (three copies, one copy of distance per loop)
+const lines = [
+  '[root@rhcsa ~]# lsblk', '[root@rhcsa ~]# vgcreate my-vg /dev/sdb', '[root@rhcsa ~]# lvcreate -n my-lv -L 2G my-vg',
+  '[root@rhcsa ~]# mkfs.xfs /dev/my-vg/my-lv', '[root@rhcsa ~]# mount -a', '[root@rhcsa ~]# systemctl enable --now sshd',
+  '[root@rhcsa ~]# chmod 755 /tmp/script.sh', "[root@rhcsa ~]# find / -name '*.conf' -exec cp {} /tmp \\;",
+  '[root@rhcsa ~]# firewall-cmd --permanent --add-service=http', '[root@rhcsa ~]# restorecon -Rv /var/www',
+  '[root@rhcsa ~]# useradd -m -s /bin/bash examuser', '[root@rhcsa ~]# tuned-adm profile throughput-performance',
+  '[root@rhcsa ~]# journalctl -u sshd --since today', '[root@rhcsa ~]# tar -czf backup.tar.gz /etc',
+  '[root@rhcsa ~]# nmcli connection up eth0'
+];
+const inner = document.createElement('div');
+inner.className = 'rain-inner';
+inner.style.setProperty('--h', `${lines.length * 48}px`);
+for (let copy = 0; copy < 3; copy++) {
+  lines.forEach(text => {
+    const row = document.createElement('div');
+    row.textContent = text;
+    inner.appendChild(row);
+  });
+}
+document.getElementById('rain').appendChild(inner);
+
+const still = new URLSearchParams(location.search).has('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Keyboard sounds for the typed address: a key click for each letter, then the Enter key. Made with Web Audio, no files.
+// Browsers keep sound off until the page gets a click or a key press, so press R once to replay with sound.
+let audioCtx = null;
+let noiseBuffer = null;
+let typingOut = null;
+let typingRun = 0;
+
+function getAudio() {
+  if (audioCtx) return audioCtx;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  audioCtx = new AudioCtx();
+  noiseBuffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.15), audioCtx.sampleRate);
+  const samples = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  return audioCtx;
+}
+
+// One key press: a short bright click (filtered noise) and a low "thock" that drops in pitch
+function keySound(out, at, { click = 3200, clickLen = 0.022, thock = 190, thockLen = 0.05, volume = 0.5 } = {}) {
+  const burst = audioCtx.createBufferSource();
+  burst.buffer = noiseBuffer;
+  const band = audioCtx.createBiquadFilter();
+  band.type = 'bandpass';
+  band.frequency.value = click;
+  band.Q.value = 0.8;
+  const burstGain = audioCtx.createGain();
+  burstGain.gain.setValueAtTime(0.0001, at);
+  burstGain.gain.exponentialRampToValueAtTime(volume, at + 0.002);
+  burstGain.gain.exponentialRampToValueAtTime(0.0001, at + clickLen);
+  burst.connect(band).connect(burstGain).connect(out);
+  burst.start(at);
+  burst.stop(at + clickLen + 0.02);
+
+  const body = audioCtx.createOscillator();
+  body.frequency.setValueAtTime(thock, at);
+  body.frequency.exponentialRampToValueAtTime(thock * 0.5, at + thockLen);
+  const bodyGain = audioCtx.createGain();
+  bodyGain.gain.setValueAtTime(0.0001, at);
+  bodyGain.gain.exponentialRampToValueAtTime(volume * 1.1, at + 0.003);
+  bodyGain.gain.exponentialRampToValueAtTime(0.0001, at + thockLen);
+  body.connect(bodyGain).connect(out);
+  body.start(at);
+  body.stop(at + thockLen + 0.02);
+}
+
+// Schedules every key sound on the audio clock, aligned to the real typing animation of the address
+function startTypingSound() {
+  const run = ++typingRun;
+  if (typingOut) { typingOut.disconnect(); typingOut = null; }   // a replay silences the sounds still waiting
+  const typed = document.querySelector('.url .text');
+  const anim = typed.getAnimations().find(a => a.animationName === 'type');
+  const ctx = getAudio();
+  if (!anim || !ctx) return;
+
+  ctx.resume().then(() => {
+    if (run !== typingRun || ctx.state !== 'running') return;
+    const { delay, duration } = anim.effect.getTiming();
+    const letters = typed.textContent.length;
+    const now = anim.currentTime || 0;               // milliseconds since the animations started
+    const base = ctx.currentTime;
+    const at = ms => base + (ms - now) / 1000;       // animation time -> audio clock
+    const out = ctx.createGain();
+    out.gain.value = 0.8;
+    out.connect(ctx.destination);
+    typingOut = out;
+
+    for (let k = 1; k <= letters; k++) {
+      const ms = delay + k * duration / letters;     // the moment the k-th letter appears
+      if (ms < now) continue;                        // already past (sound was unlocked late): skip, never pile up
+      keySound(out, at(ms), { click: 2600 + Math.random() * 1800, thock: 170 + Math.random() * 60, volume: 0.38 + Math.random() * 0.12 });
+    }
+    const enter = delay + duration + 330;            // a short pause, then Enter and its release
+    if (enter >= now) {
+      keySound(out, at(enter), { click: 1700, clickLen: 0.04, thock: 110, thockLen: 0.12, volume: 0.62 });
+      keySound(out, at(enter + 95), { click: 4200, clickLen: 0.012, thock: 240, thockLen: 0.025, volume: 0.2 });
+    }
+  });
+}
+
+// The first click or key press lets the browser start sound
+['pointerdown', 'keydown'].forEach(type => window.addEventListener(type, () => {
+  const ctx = getAudio();
+  if (ctx && ctx.state === 'suspended') ctx.resume();
+}, true));
+
+function play() {
+  stage.classList.remove('play');
+  void stage.offsetWidth;
+  stage.classList.add('play');
+  startTypingSound();
+}
+
+// Start only when the photos and fonts are ready, so the first frame is already complete
+const photos = Array.from(stage.querySelectorAll('img')).map(img =>
+  img.complete ? Promise.resolve() : new Promise(resolve => { img.onload = img.onerror = resolve; }));
+const fonts = document.fonts ? Promise.all([
+  document.fonts.load('900 100px "Red Hat Display"'),
+  document.fonts.load('800 60px "Red Hat Display"'),
+  document.fonts.load('700 50px "Red Hat Mono"')
+]).catch(() => {}) : Promise.resolve();
+Promise.all([Promise.all(photos), Promise.race([fonts, new Promise(resolve => setTimeout(resolve, 3000))])]).then(() => {
+  stage.dataset.ready = 'true';
+  if (!still) play();
+});
+
+window.addEventListener('keydown', e => {
+  const key = e.key.toLowerCase();
+  if (key === 'f') {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  } else if (key === 'r' && !still) {
+    play();
+  }
+});
+</script>
+</body>
+</html>
